@@ -1,0 +1,728 @@
+
+/* =================================
+   ESTILOS GENERALES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f6f2;
+    color: #252525;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =================================
+   LOGIN
+================================= */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: #f7f6f2;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 45px 38px;
+    background: #ffffff;
+    border: 1px solid #eae8e1;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+}
+
+.login-label {
+    display: block;
+    text-align: center;
+    color: #aaa18f;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+.login-container h1 {
+    text-align: center;
+    color: #252525;
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.login-description {
+    text-align: center;
+    color: #88847c;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.login-field label {
+    color: #333333;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e6e3dc;
+    border-radius: 8px;
+    background: #fdfdfb;
+    color: #252525;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.login-field input:focus {
+    border-color: #aaa18f;
+}
+
+.login-field input::placeholder {
+    color: #aaa69d;
+}
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 5px;
+    background: #252525;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login-button:hover {
+    background: #49463f;
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.login-error {
+    color: #b42318;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.login-footer {
+    text-align: center;
+    color: #aaa69d;
+    font-size: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #efeee9;
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 35px 24px;
+    }
+
+    .login-container h1 {
+        font-size: 28px;
+    }
+}
+
+/* =================================
+   PRODUCTOS
+================================= */
+
+.products-page {
+    min-height: 100vh;
+    padding: 65px 6%;
+    background: #f7f6f2;
+}
+
+.products-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.products-label {
+    color: #aaa18f;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.products-heading h1 {
+    color: #252525;
+    font-size: 36px;
+    font-weight: 500;
+    margin: 18px 0 12px;
+}
+
+.products-heading p {
+    color: #88847c;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.products-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #eae8e1;
+    border-radius: 13px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
+}
+
+.product-image-placeholder {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eeece6;
+}
+
+.product-image-placeholder span {
+    color: #aaa18f;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.product-information {
+    padding: 22px;
+}
+
+.product-information h2 {
+    color: #333333;
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.product-price {
+    color: #252525;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.product-stock {
+    color: #898579;
+    font-size: 12px;
+}
+
+.products-empty {
+    max-width: 600px;
+    margin: auto;
+    padding: 55px 25px;
+    text-align: center;
+    background: white;
+    border: 1px solid #eae8e1;
+    border-radius: 13px;
+}
+
+.products-empty h2 {
+    color: #333333;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.products-empty p,
+.products-message {
+    color: #88847c;
+    text-align: center;
+}
+
+.products-error {
+    color: #b42318;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .products-page {
+        padding: 45px 5%;
+    }
+
+    .products-heading h1 {
+        font-size: 29px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   CARRITO
+================================= */
+
+.cart-page {
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 55px 5%;
+}
+
+.cart-page h1 {
+    color: #252525;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.cart-empty {
+    background: #ffffff;
+    border: 1px solid #eae8e1;
+    border-radius: 16px;
+    padding: 60px 25px;
+    text-align: center;
+}
+
+.cart-empty h2 {
+    color: #333333;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.cart-empty p {
+    color: #88847c;
+    line-height: 1.8;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #eae8e1;
+    border-radius: 14px;
+}
+
+.cart-item-info h2 {
+    color: #333333;
+    margin-bottom: 10px;
+}
+
+.cart-item-info p {
+    color: #88847c;
+    margin: 6px 0;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cart-item-actions button,
+.cart-summary button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    background: #252525;
+    color: white;
+    cursor: pointer;
+}
+
+.cart-item-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cart-summary {
+    margin-top: 25px;
+    padding: 25px;
+    background: #eeece6;
+    border-radius: 14px;
+    text-align: right;
+}
+
+.cart-summary h2 {
+    color: #252525;
+    margin-bottom: 18px;
+}
+
+.cart-error {
+    color: #b42318;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   AJUSTES PARA CELULARES
+================================= */
+
+@media (max-width: 600px) {
+    .cart-page {
+        padding: 35px 5%;
+    }
+
+    .cart-page h1 {
+        font-size: 27px;
+    }
+
+    .cart-empty {
+        padding: 45px 20px;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-item-actions {
+        flex-wrap: wrap;
+    }
+
+    .cart-summary {
+        text-align: center;
+    }
+}
+
+/* =================================
+   BARRA DE NAVEGACIÓN
+================================ */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #ffffff;
+    border-bottom: 1px solid #eae8e1;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header-brand {
+    color: #252525;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.header-role {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #efe9dd;
+    color: #6a5a3a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* =================================
+   ADMIN: FORMULARIO DE PRODUCTOS
+================================ */
+
+.admin-panel {
+    max-width: 1200px;
+    margin: 0 auto 35px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #eae8e1;
+    border-radius: 14px;
+}
+
+.admin-panel h2 {
+    color: #252525;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.admin-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    align-items: end;
+}
+
+.admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-field span {
+    color: #333333;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e6e3dc;
+    border-radius: 8px;
+    background: #fdfdfb;
+    color: #252525;
+    font-size: 14px;
+    outline: none;
+}
+
+.admin-field input:focus {
+    border-color: #aaa18f;
+}
+
+.admin-submit {
+    padding: 13px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #252525;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    min-height: 46px;
+}
+
+.admin-submit:hover:not(:disabled) {
+    background: #49463f;
+}
+
+.admin-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.navigation {
+    display: flex;
+    gap: 26px;
+}
+
+.navigation a {
+    color: #55514a;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.navigation a:hover {
+    color: #252525;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-actions a {
+    color: #55514a;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.header-actions a:hover {
+    color: #252525;
+}
+
+.header-user {
+    color: #88847c;
+    font-size: 13px;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.header-logout {
+    padding: 8px 14px;
+    border: 1px solid #e6e3dc;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #252525;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.header-logout:hover {
+    background: #f5f3ee;
+}
+
+/* =================================
+   INICIO
+================================ */
+
+.home {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 6%;
+}
+
+.hero-content {
+    max-width: 700px;
+    text-align: center;
+}
+
+.hero-label {
+    display: block;
+    color: #aaa18f;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 {
+    color: #252525;
+    font-size: 46px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.hero-content p {
+    color: #88847c;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* =================================
+   BOTONES Y AVISOS DE PRODUCTOS
+================================ */
+
+.product-button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #252525;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.product-button:hover:not(:disabled) {
+    background: #49463f;
+}
+
+.product-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.products-success {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    color: #1f7a3f;
+    text-align: center;
+}
+
+.products-error {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+}
+
+/* =================================
+   CARRITO: ENLACES Y ACCIONES
+================================ */
+
+.cart-loading {
+    color: #88847c;
+    text-align: center;
+    padding: 60px 0;
+}
+
+.cart-link {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 11px 20px;
+    border: 1px solid #252525;
+    border-radius: 8px;
+    color: #252525;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+.cart-link:hover {
+    background: #252525;
+    color: #ffffff;
+}
+
+.cart-summary-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.cart-summary-actions .cart-link {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+    .header-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .header-user {
+        display: none;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .cart-summary-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

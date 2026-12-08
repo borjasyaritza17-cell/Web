@@ -2,7 +2,11 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-import { createProduct, getProducts } from "../services/productService";
+import {
+    createProduct,
+    deleteProduct,
+    getProducts,
+} from "../services/productService";
 import { addToCart } from "../services/cartService";
 import { getStoredUser, isAdmin } from "../services/authService";
 
@@ -58,6 +62,12 @@ export default function Products() {
 
     const [form, setForm] = useState<NewProductForm>(emptyForm);
     const [saving, setSaving] = useState(false);
+    const [quantities, setQuantities] = useState<
+        Record<number, number>
+    >({});
+    const [deletingId, setDeletingId] = useState<number | null>(
+        null
+    );
 
     async function loadProducts() {
         const response = await getProducts();
@@ -80,15 +90,23 @@ export default function Products() {
     }, []);
 
     async function handleAddToCart(product: Product) {
+        const quantity = quantities[product.id_producto] ?? 1;
+
         setAddingId(product.id_producto);
         setActionMessage("");
         setActionError("");
 
         try {
-            await addToCart(product.id_producto, 1);
+            await addToCart(product.id_producto, quantity);
             setActionMessage(
-                `"${product.nombre ?? "Producto"}" se agregó al carrito.`
+                `${quantity} × "${
+                    product.nombre ?? "Producto"
+                }" se agregó al carrito.`
             );
+            setQuantities((current) => ({
+                ...current,
+                [product.id_producto]: 1,
+            }));
         } catch (err) {
             setActionError(
                 getApiErrorMessage(
@@ -98,6 +116,37 @@ export default function Products() {
             );
         } finally {
             setAddingId(null);
+        }
+    }
+
+    async function handleDeleteProduct(product: Product) {
+        const confirmed = window.confirm(
+            `¿Seguro que quieres eliminar "${
+                product.nombre ?? "este producto"
+            }"?`
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        setDeletingId(product.id_producto);
+        setActionMessage("");
+        setActionError("");
+
+        try {
+            await deleteProduct(product.id_producto);
+            setActionMessage("Producto eliminado correctamente.");
+            await loadProducts();
+        } catch (err) {
+            setActionError(
+                getApiErrorMessage(
+                    err,
+                    "No se pudo eliminar el producto. Puede tener compras asociadas."
+                )
+            );
+        } finally {
+            setDeletingId(null);
         }
     }
 
@@ -304,24 +353,107 @@ export default function Products() {
                                     )}
 
                                     {!admin && (
+                                        <>
+                                            <div className="product-quantity">
+                                                <label
+                                                    htmlFor={`quantity-${product.id_producto}`}
+                                                >
+                                                    Cantidad
+                                                </label>
+                                                <input
+                                                    id={`quantity-${product.id_producto}`}
+                                                    type="number"
+                                                    min={1}
+                                                    max={
+                                                        product.stock ??
+                                                        undefined
+                                                    }
+                                                    value={
+                                                        quantities[
+                                                            product
+                                                                .id_producto
+                                                        ] ?? 1
+                                                    }
+                                                    onChange={(e) => {
+                                                        const raw =
+                                                            Number(
+                                                                e.target
+                                                                    .value
+                                                            );
+                                                        const max =
+                                                            product.stock ??
+                                                            Number.MAX_SAFE_INTEGER;
+                                                        const value =
+                                                            Number.isFinite(
+                                                                raw
+                                                            )
+                                                                ? Math.max(
+                                                                      1,
+                                                                      Math.min(
+                                                                          max,
+                                                                          Math.floor(
+                                                                              raw
+                                                                          )
+                                                                      )
+                                                                  )
+                                                                : 1;
+
+                                                        setQuantities(
+                                                            (
+                                                                current
+                                                            ) => ({
+                                                                ...current,
+                                                                [product.id_producto]:
+                                                                    value,
+                                                            })
+                                                        );
+                                                    }}
+                                                    disabled={outOfStock}
+                                                />
+                                            </div>
+
+                                            <button
+                                                type="button"
+                                                className="product-button"
+                                                disabled={
+                                                    outOfStock ||
+                                                    addingId ===
+                                                        product.id_producto
+                                                }
+                                                onClick={() =>
+                                                    handleAddToCart(
+                                                        product
+                                                    )
+                                                }
+                                            >
+                                                {outOfStock
+                                                    ? "Agotado"
+                                                    : addingId ===
+                                                        product.id_producto
+                                                      ? "Agregando..."
+                                                      : "Agregar al carrito"}
+                                            </button>
+                                        </>
+                                    )}
+
+                                    {admin && (
                                         <button
                                             type="button"
-                                            className="product-button"
+                                            className="product-button product-delete"
                                             disabled={
-                                                outOfStock ||
-                                                addingId ===
-                                                    product.id_producto
+                                                deletingId ===
+                                                product.id_producto
                                             }
                                             onClick={() =>
-                                                handleAddToCart(product)
+                                                handleDeleteProduct(
+                                                    product
+                                                )
                                             }
                                         >
-                                            {outOfStock
-                                                ? "Agotado"
-                                                : addingId ===
-                                                    product.id_producto
-                                                  ? "Agregando..."
-                                                  : "Agregar al carrito"}
+                                            {deletingId ===
+                                            product.id_producto
+                                                ? "Eliminando..."
+                                                : "Eliminar producto"}
                                         </button>
                                     )}
                                 </div>

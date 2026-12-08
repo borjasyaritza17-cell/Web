@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 
 import {
     getCart,
@@ -8,6 +9,7 @@ import {
     removeCartItem,
     clearCart,
 } from "../services/cartService";
+import { checkoutSale } from "../services/saleService";
 
 interface CartItem {
     id_detalle_carrito: number;
@@ -27,7 +29,24 @@ function formatPrice(value: number): string {
     return Number(value).toFixed(2);
 }
 
+function getApiErrorMessage(error: unknown, fallback: string): string {
+    if (axios.isAxiosError(error)) {
+        const data = error.response?.data as
+            | {
+                  error?: { message?: string };
+                  message?: string;
+              }
+            | undefined;
+
+        return data?.error?.message ?? data?.message ?? fallback;
+    }
+
+    return fallback;
+}
+
 export default function Cart() {
+    const navigate = useNavigate();
+
     const [cart, setCart] = useState<CartData>({
         items: [],
         total: 0,
@@ -35,6 +54,7 @@ export default function Cart() {
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [checkingOut, setCheckingOut] = useState(false);
 
     async function loadCart() {
         try {
@@ -63,7 +83,12 @@ export default function Cart() {
             await loadCart();
         } catch (err) {
             console.error(err);
-            setError("No se pudo actualizar la cantidad.");
+            setError(
+                getApiErrorMessage(
+                    err,
+                    "No se pudo actualizar la cantidad."
+                )
+            );
         }
     }
 
@@ -84,6 +109,26 @@ export default function Cart() {
         } catch (err) {
             console.error(err);
             setError("No se pudo vaciar el carrito.");
+        }
+    }
+
+    async function finishPurchase() {
+        setCheckingOut(true);
+        setError("");
+
+        try {
+            await checkoutSale();
+            navigate("/purchases", { replace: true });
+        } catch (err) {
+            console.error(err);
+            setError(
+                getApiErrorMessage(
+                    err,
+                    "No se pudo finalizar la compra."
+                )
+            );
+        } finally {
+            setCheckingOut(false);
         }
     }
 
@@ -197,6 +242,17 @@ export default function Cart() {
                                 onClick={emptyCart}
                             >
                                 Vaciar carrito
+                            </button>
+
+                            <button
+                                type="button"
+                                className="cart-checkout"
+                                onClick={finishPurchase}
+                                disabled={checkingOut}
+                            >
+                                {checkingOut
+                                    ? "Facturando..."
+                                    : "Finalizar compra"}
                             </button>
                         </div>
                     </section>

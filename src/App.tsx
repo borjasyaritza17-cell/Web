@@ -11,6 +11,8 @@ import Header from "./components/Header";
 import Products from "./pages/Products";
 import Cart from "./pages/Cart";
 import Login from "./pages/Login";
+import Purchases from "./pages/Purchases";
+import Reports from "./pages/Reports";
 import { getStoredUser, isAdmin } from "./services/authService";
 
 // Protege las páginas que necesitan una sesión iniciada.
@@ -36,6 +38,17 @@ function RequireCustomer({ children }: { children: ReactNode }) {
     const user = getStoredUser();
 
     if (isAdmin(user)) {
+        return <Navigate to="/products" replace />;
+    }
+
+    return <>{children}</>;
+}
+
+// Los reportes son solo para administradores.
+function RequireAdmin({ children }: { children: ReactNode }) {
+    const user = getStoredUser();
+
+    if (!isAdmin(user)) {
         return <Navigate to="/products" replace />;
     }
 
@@ -71,6 +84,26 @@ function App() {
                             <RequireCustomer>
                                 <Cart />
                             </RequireCustomer>
+                        </RequireAuth>
+                    }
+                />
+                <Route
+                    path="/purchases"
+                    element={
+                        <RequireAuth>
+                            <RequireCustomer>
+                                <Purchases />
+                            </RequireCustomer>
+                        </RequireAuth>
+                    }
+                />
+                <Route
+                    path="/reports"
+                    element={
+                        <RequireAuth>
+                            <RequireAdmin>
+                                <Reports />
+                            </RequireAdmin>
                         </RequireAuth>
                     }
                 />

@@ -34,7 +34,15 @@ export default function Header() {
 
                 <nav className="navigation">
                     <Link to="/products">Productos</Link>
-                    {!admin && <Link to="/cart">Carrito</Link>}
+
+                    {admin ? (
+                        <Link to="/reports">Reportes</Link>
+                    ) : (
+                        <>
+                            <Link to="/cart">Carrito</Link>
+                            <Link to="/purchases">Mis compras</Link>
+                        </>
+                    )}
                 </nav>
 
                 <div className="header-actions">

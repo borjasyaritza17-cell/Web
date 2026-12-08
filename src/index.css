@@ -726,3 +726,272 @@ a {
         align-items: stretch;
     }
 }
+
+/* =================================
+   CANTIDAD Y ACCIONES DE PRODUCTO
+================================ */
+
+.product-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.product-quantity label {
+    color: #55514a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.product-quantity input {
+    width: 80px;
+    padding: 9px 10px;
+    border: 1px solid #e6e3dc;
+    border-radius: 8px;
+    background: #fdfdfb;
+    color: #252525;
+    font-size: 14px;
+    outline: none;
+}
+
+.product-quantity input:focus {
+    border-color: #aaa18f;
+}
+
+.product-delete {
+    background: #b42318;
+}
+
+.product-delete:hover:not(:disabled) {
+    background: #8f1c13;
+}
+
+.cart-checkout {
+    background: #1f7a3f;
+}
+
+.cart-checkout:hover:not(:disabled) {
+    background: #17602f;
+}
+
+.cart-summary button:disabled,
+.cart-checkout:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =================================
+   MIS COMPRAS (FACTURAS)
+================================ */
+
+.purchases-page,
+.reports-page {
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 55px 5%;
+}
+
+.purchases-heading,
+.reports-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.purchases-heading h1,
+.reports-heading h1 {
+    color: #252525;
+    font-size: 34px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.purchases-heading p,
+.reports-heading p {
+    color: #88847c;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.purchases-summary,
+.reports-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #eae8e1;
+    border-radius: 14px;
+}
+
+.summary-card span {
+    color: #88847c;
+    font-size: 13px;
+}
+
+.summary-card strong {
+    color: #252525;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.purchases-message,
+.reports-message {
+    color: #88847c;
+    text-align: center;
+    padding: 60px 0;
+}
+
+.purchases-error,
+.reports-error {
+    color: #b42318;
+    text-align: center;
+}
+
+.purchases-empty {
+    padding: 55px 25px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #eae8e1;
+    border-radius: 14px;
+}
+
+.purchases-empty h2 {
+    color: #333333;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.purchases-empty p {
+    color: #88847c;
+    line-height: 1.7;
+}
+
+.purchase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.purchase-card {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #eae8e1;
+    border-radius: 14px;
+}
+
+.purchase-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #efeee9;
+}
+
+.purchase-header h2 {
+    color: #252525;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.purchase-header p {
+    color: #88847c;
+    font-size: 13px;
+}
+
+.purchase-total {
+    color: #252525;
+    font-size: 22px;
+}
+
+.purchase-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.purchase-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: #55514a;
+    font-size: 14px;
+}
+
+/* =================================
+   REPORTES (ADMIN)
+================================ */
+
+.report-panel {
+    padding: 24px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border: 1px solid #eae8e1;
+    border-radius: 14px;
+}
+
+.report-panel h2 {
+    color: #252525;
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.report-empty {
+    color: #88847c;
+    font-size: 14px;
+}
+
+.report-table-wrap {
+    overflow-x: auto;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.report-table th {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eae8e1;
+    color: #88847c;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+.report-table td {
+    padding: 12px;
+    border-bottom: 1px solid #f2f1ec;
+    color: #333333;
+}
+
+.report-table small {
+    color: #88847c;
+}
+
+@media (max-width: 600px) {
+    .purchases-page,
+    .reports-page {
+        padding: 35px 5%;
+    }
+
+    .purchases-heading h1,
+    .reports-heading h1 {
+        font-size: 28px;
+    }
+
+    .purchase-header {
+        flex-direction: column;
+    }
+}
